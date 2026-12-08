@@ -14,7 +14,10 @@ public class MagicCircleDrawer : MonoBehaviour, IPointerDownHandler, IDragHandle
     // 디버그 텍스트
     [SerializeField] private TextMeshProUGUI debug1;
     [SerializeField] private TextMeshProUGUI debug2;
+    [SerializeField] private ParticleSystem magicDrawEffect;
+    [SerializeField] private Camera arCam;
 
+    private float effectDistance = 1.15f;
     private bool[] visited;
     public int NodeCount{get; private set;}
     private RectTransform[] activeNode;
@@ -31,15 +34,19 @@ public class MagicCircleDrawer : MonoBehaviour, IPointerDownHandler, IDragHandle
         debug2.text = "마법 대기";
         ResetNodes();
         CheckNodeHit(eventData);
+        MoveEffect(eventData.position);
+        magicDrawEffect.Play();
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         CheckNodeHit(eventData);
+        MoveEffect(eventData.position);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
+        magicDrawEffect.Stop();
         // 노드 길이에 통과 비율을 곱해 정수로 변환 후 크기 비교
         if (NodeCount >= Mathf.CeilToInt(activeNode.Length * passRatio))
         {
@@ -69,6 +76,13 @@ public class MagicCircleDrawer : MonoBehaviour, IPointerDownHandler, IDragHandle
         {
             visited[i] = false;
         }
+    }
+
+    // eventData.position으로 터치 좌표 받아 파티클 이동
+    private void MoveEffect(Vector2 screenPos)
+    {
+        Vector3 targetScreenPos = new Vector3(screenPos.x, screenPos.y, effectDistance);
+        magicDrawEffect.transform.position = arCam.ScreenToWorldPoint(targetScreenPos);
     }
     void Update()
     {
