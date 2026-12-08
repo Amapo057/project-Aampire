@@ -13,6 +13,7 @@ public class MagicCircleDrawer : MonoBehaviour, IPointerDownHandler, IDragHandle
     [SerializeField] private float passRatio = 0.8f;
     // 디버그 텍스트
     [SerializeField] private TextMeshProUGUI debug1;
+    [SerializeField] private TextMeshProUGUI debug2;
 
     private bool[] visited;
     public int NodeCount{get; private set;}
@@ -27,17 +28,23 @@ public class MagicCircleDrawer : MonoBehaviour, IPointerDownHandler, IDragHandle
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        debug2.text = "마법 대기";
         ResetNodes();
+        CheckNodeHit(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        ResetNodes();
+        CheckNodeHit(eventData);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        ResetNodes();
+        // 노드 길이에 통과 비율을 곱해 정수로 변환 후 크기 비교
+        if (NodeCount >= Mathf.CeilToInt(activeNode.Length * passRatio))
+        {
+            debug2.text = "마법 발동";
+        }
     }
 
     private void CheckNodeHit(PointerEventData eventData)
@@ -54,7 +61,7 @@ public class MagicCircleDrawer : MonoBehaviour, IPointerDownHandler, IDragHandle
         }
     }
 
-    private void ResetNodes()
+    public void ResetNodes()
     {
         NodeCount = 0;
 
