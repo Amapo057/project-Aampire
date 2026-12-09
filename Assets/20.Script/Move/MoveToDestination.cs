@@ -6,7 +6,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class MoveToDestination : MonoBehaviour
 {
-    [SerializeField] private Transform targetPosition; 
+    public Transform targetPosition; 
     private NavMeshAgent nav;
 
     void Awake()

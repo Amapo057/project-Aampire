@@ -435,9 +435,10 @@ GameObject:
   - component: {fileID: 3121320710002020517}
   - component: {fileID: 5714924174483280490}
   - component: {fileID: 6894990021326867210}
+  - component: {fileID: 7217892233310073024}
   m_Layer: 10
   m_Name: Ghost
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -469,7 +470,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.7
-  m_Speed: 2
+  m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -552,6 +553,19 @@ MonoBehaviour:
   - {fileID: 1030086202262536435}
   - {fileID: 4887275258572548310}
   - {fileID: 5933372592717571032}
+--- !u!114 &7217892233310073024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6829168087210382581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f9c6c23a255340479c16bdc96e54ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  hpImage: {fileID: 6578270363303339145}
 --- !u!1001 &183222757674122658
 PrefabInstance:
   m_ObjectHideFlags: 0
