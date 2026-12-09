@@ -2542,7 +2542,7 @@ MonoBehaviour:
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 55
-  m_UseGeometry: 0
+  m_UseGeometry: 1
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -4277,8 +4277,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 243952623}
         m_TargetAssemblyTypeName: SceneChanger, Assembly-CSharp
-        m_MethodName: SendMessage
-        m_Mode: 5
+        m_MethodName: QuitGame
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4417,8 +4417,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagicCircleDrawer
   passRatio: 0.6
-  debug1: {fileID: 2061240895}
-  debug2: {fileID: 0}
   magicDrawEffect: {fileID: 1316458008}
   arCam: {fileID: 1062651783}
   fireBallSpawn: {fileID: 1641770677}
